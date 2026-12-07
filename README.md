@@ -1,184 +1,190 @@
 # HaruPool 🎱
 
-Um jogo de sinuca casual e meio cômico, com uma pitada de "épico", para iPhone e iPad. Tem mesa 3D com visual de anime, uma narradora empolgada, rivais com história e uma CPU que simula as próprias tacadas antes de jogar.
+A casual, slightly silly pool game for iPhone and iPad, with a touch of anime drama. It has a 3D table with a cel-shaded look, an overexcited narrator, rivals with their own story and a CPU that simulates its own shots before taking them. Matches are played outdoors, on a grassy hill by the sea.
 
-![HaruPool](media/hero.png)
-<!-- TODO: trocar por media/hero.gif quando gravar -->
+![HaruPool](media/hero.gif)
 
-> O código-fonte é privado. Esta página mostra o jogo e conta como ele foi construído.
+> The source code is private. This page shows the game and explains how it was built.
 
 ![iOS 17+](https://img.shields.io/badge/iOS%20%2F%20iPadOS-17%2B-black?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI%20·%20SceneKit%20·%20SpriteKit-F05138?logo=swift&logoColor=white)
-![Status](https://img.shields.io/badge/status-beta%20fechado-6c5ce7)
+![Status](https://img.shields.io/badge/status-closed%20beta-6c5ce7)
 
-## Jogar
+## Playing it
 
-O HaruPool está em beta fechado, distribuído pelo TestFlight só para testadores convidados. Não está à venda nem na App Store.
+HaruPool is in closed beta, distributed through TestFlight to invited testers only. It is not for sale and it is not on the App Store.
 
-<!-- TODO: se houver link público do TestFlight, trocar o parágrafo acima por um botão "Entrar no beta". -->
+<!-- TODO: if there is a public TestFlight link, replace the paragraph above with a "Join the beta" button. -->
 
-## O jogo
+The interface is in Brazilian Portuguese for now (that is what you see in the screenshots). The narrator shouts in English and Japanese.
 
-Bola 8 de bar, com as regras que todo mundo conhece: mesa aberta até a primeira bola encaçapada, falta dá **bola na mão** ao adversário e a 8 não precisa de caçapa cantada. A tela é deitada e o jogador alterna entre duas câmeras: **vista de cima** e **câmera do taco**, com uma linha de mira que mostra a bola fantasma e para onde a branca e a bola atingida vão depois da batida.
+## The game
 
-O tom é de anime de esporte:
+It's bar-style 8-ball with the rules everybody knows: the table is open until the first ball drops, a foul gives the opponent ball in hand, and you don't have to call the pocket for the 8. The game is played in landscape and you switch between two cameras, a top view and a cue camera. The cue camera has an aiming line that shows the ghost ball and where the cue ball and the object ball go after contact.
 
-- A narradora solta um grito a cada bola que cai ("SUGOI!", "YATTA!", "DOUBLE!", "ON FIRE!", "UNSTOPPABLE!"). Quanto mais difícil a jogada, mais animada ela fica, e ela nunca repete o mesmo grito duas vezes seguidas.
-- De vez em quando vem uma provocação. Errar todas as bolas ("HELLO?"), dar uma tacada fraquinha ("SO GENTLE") ou passar seis tacadas sem ninguém encaçapar ("ANY DAY NOW") pode render uma piada, com no máximo duas por partida.
-- Tem câmera lenta. Durante a tacada o jogo simula alguns instantes à frente. Se uma jogada bonita ou decisiva vai acontecer (a 8 da vitória, a última bola do grupo), o tempo desacelera e a câmera acompanha a bola até a caçapa.
-- As caçapas funcionam de verdade: a bola tomba na beirada, bate na parede do copo, quica no fundo de couro e some na sombra.
-- O tutorial acontece na própria mesa. Uma mão fantasma mostra o gesto da tacada nas primeiras jogadas e volta quando o jogador parece perdido.
+In the cue camera the stroke works like a real cue: slide sideways to aim, pull back and push forward to shoot. How hard you hit depends on how fast your finger is moving when the cue tip reaches the ball. In the top view you drag back from the ball like a slingshot.
 
-### Modos
+The tone is sports anime:
 
-| Modo | O que é |
+- The narrator shouts on every ball that drops ("NAISU!", "SUGOI!", "DOUBLE!", "ON FIRE!", "AMAZING RUN!", "SUBARASHII!!"). The harder the shot, the more excited she gets, and she never repeats the same line twice in a row.
+- Every now and then you get teased. Missing everything ("HELLO?"), a feather-light shot ("SO GENTLE") or six shots in a row with nothing potted ("ANY DAY NOW") can earn a joke, at most two per match. Pot one of your opponent's balls and she thanks you for helping the other side.
+- There is slow motion. During a shot the game simulates a moment ahead, and if something nice or decisive is about to happen (the winning 8, the last ball of a group) time slows down and the camera follows the ball to the pocket.
+- The pockets are real holes. A ball tips over the edge, hits the wall of the cup, bounces on the leather bottom and disappears into the shadow.
+- The tutorial happens on the table itself. A ghost hand shows the stroke during your first shots with each camera and comes back if you look lost.
+
+### Modes
+
+| Mode | What it is |
 |---|---|
-| **Partida Rápida** | Contra a CPU ou dois jogadores no mesmo aparelho. O jogador escolhe a cor da mesa (verde, azul ou bordô) e a partida acontece no **Campo**, um gramado numa colina à beira-mar. |
-| **Campanha** | Três rivais, cada um com mesa, luz, falas e cenas de história próprias. <!-- TODO: no código atual o botão da Campanha está desligado no menu enquanto o foco é o online. Confirmar como apresentar. --> |
-| **Online** | Partida ao vivo entre dois aparelhos pelo Game Center, entrando por um código de sala de 4 números. <!-- TODO: está em desenvolvimento e ainda não commitado. Confirmar se entra na vitrine. --> |
+| Quick Match | Against the CPU or two players on the same device. You pick the table color (green, blue or burgundy) and the CPU level, and the match is played on the Field, the seaside hill. |
+| Online | A live match between two devices through Game Center. One player creates a room and shares a 4 digit code, the other types it in. <!-- TODO: online play is still uncommitted work in progress. Confirm it should be listed here. --> |
+| Campaign | Three rivals, each with their own table, lighting, lines and story scenes. The button is switched off in the current beta while online play gets the attention. <!-- TODO: confirm how to present the campaign while it is switched off. --> |
 
-### Os rivais da campanha
+### The campaign rivals
 
-| Lugar | Rival | Cartel | Estilo |
+| Place | Rival | Record | Style |
 |---|---|---|---|
-| Bar do Zé, São Paulo | Seu Zé do Taco | 1.284 vitórias, 3 derrotas | Boteco, pastel e mesa verde. Fala muito. |
-| Neon Cue, Tóquio | Hana "Dragão Silencioso" Kuroda | 512 vitórias, nenhuma derrota | Mesa azul, quase não fala. "Previsível." |
-| Il Sotterraneo, Nápoles | Don Vittorio Bellanova | 999 vitórias, 1 derrota (em 1987) | Porão com cheiro de charuto, mesa bordô, chefe final. |
+| Bar do Zé, São Paulo | Seu Zé do Taco | 1,284 wins, 3 losses | Corner bar, pastel and a green table. Talks a lot. |
+| Neon Cue, Tokyo | Hana "Silent Dragon" Kuroda | 512 wins, no losses | Blue table, barely speaks. "Predictable." |
+| Il Sotterraneo, Naples | Don Vittorio Bellanova | 999 wins, 1 loss (in 1987) | Cigar smoke in a basement, burgundy table, final boss. |
 
-Cada vitória abre o caminho para o próximo: o Zé manda o jogador para Tóquio, a Kuroda manda para Nápoles. As cenas de história usam uma caixa de diálogo com texto em máquina de escrever, e cada rival mira com um erro diferente (7°, 3,5° e 1,2°).
+Each win points you to the next one. Zé sends you to Tokyo and Kuroda sends you to Naples. The story scenes use a dialogue box with typewriter text, and each rival aims with a different error (7°, 3.5° and 1.2°).
 
 | | | |
 |---|---|---|
-| ![Menu](media/menu.png) | ![Partida](media/arena.png) | ![História](media/dialogo.png) |
+| ![Main menu](media/menu.png) | ![Match on the Field, cue camera](media/arena.png) | ![Story scene](media/dialogue.png) |
 
-## Como foi feito
+## How it was made
 
 ### Stack
 
-- Swift e SwiftUI em todas as telas e na navegação.
-- SceneKit para a mesa 3D, o cenário e a câmera.
-- SpriteKit só como relógio da partida. A cena de regras roda invisível atrás da mesa 3D.
-- Física própria, em Swift puro, sem usar o motor do SceneKit.
-- AVFoundation para música, falas, efeitos e ambiente, GameKit para o online e haptics em toda interação.
-- Swift Testing para os testes.
-- iOS e iPadOS 17 ou mais novo, Xcode 26.
-- Scripts em Python (em `Tools/`) para preparar o áudio fora do app: recortar e normalizar gravações de sinuca, nivelar as falas da narradora em -15,5 LUFS, montar os loops de ambiente e empacotar as músicas.
+- Swift and SwiftUI for every screen and for navigation.
+- SceneKit for the 3D table, the scenery and the camera.
+- SpriteKit only as the match clock. The rules scene runs invisibly behind the 3D table.
+- A custom physics engine in plain Swift. SceneKit's physics is not used.
+- AVFoundation for music, voice lines, sound effects and ambience, GameKit for online play, and haptics on every interaction.
+- Swift Testing for the tests.
+- iOS and iPadOS 17 or later, Xcode 26.
+- Python scripts that prepare the audio outside the app: trimming and normalizing real pool recordings, leveling the narrator's lines to -15.5 LUFS, building the ambience loops and packing the music.
 
-### Arquitetura
+### Architecture
 
-O app é uma única pilha de telas, controlada por um `RootView` com um `enum` de telas: splash, menu, seleção de arena, história, partida, sala da partida rápida e sala online. Cada tela recebe callbacks e não conhece as outras.
+The app is a single stack of screens driven by a root view and a list of screens: splash, menu, arena select, story, match, quick match room and online room. Each screen receives callbacks and knows nothing about the others.
 
 ```
-                       RootView (uma tela por vez)
+                       RootView (one screen at a time)
    ┌──────────┬───────────┬────────────┬───────────┬──────────────┐
- Splash     Menu      Arenas      DialogueView   MatchView     Sala online
-             │            │        (história)      │
+ Splash     Menu      Arenas      DialogueView   MatchView    Online room
+             │            │         (story)        │
              │       arenas.json                   │
-             │   (rivais, falas, mesa, luz)        │
+             │   (rivals, lines, table, light)     │
              │                                     ▼
-     vídeo do menu                       ┌─────────────────────┐
-     (filmado com a                      │  Table3DView        │  SceneKit: mesa, bolas,
-      própria mesa)                      │  (desenha)          │  taco, cenário, câmera
+     menu video                          ┌─────────────────────┐
+     (filmed with the                    │  Table3DView        │  SceneKit: table, balls,
+      game's own table)                  │  (draws)            │  cue, scenery, camera
                                          └─────────▲───────────┘
-                                                   │ posições a cada quadro
+                                                   │ positions every frame
                                          ┌─────────┴───────────┐
-                                         │  PoolScene          │  ritmo, tacadas, câmera
-                                         │  (invisível)        │  lenta, quedas, eventos
+                                         │  PoolScene          │  pacing, shots, slow
+                                         │  (invisible)        │  motion, pocket drops, events
                                          └─────────▲───────────┘
                                                    │
                      ┌──────────────┬──────────────┼──────────────┬──────────────┐
                 PoolPhysics     PoolRules      PocketFall     BotPlayer /     Narrator /
-                 (física)      (bola 8)        (queda)        MasterBot        Taunts
+                 (physics)      (8-ball)       (drops)        MasterBot        Taunts
                                                                (CPU)
-                               lógica pura, sem SceneKit nem SpriteKit, testada à parte
+                     pure logic, no SceneKit or SpriteKit, tested on its own
 ```
 
-As pastas seguem essas camadas:
+The folders follow those layers:
 
-| Pasta | Papel |
+| Folder | Role |
 |---|---|
-| `App/` | Entrada do app, navegação (`RootView`) e splash. |
-| `Menu/` | Menu principal, sala da partida rápida e o fundo animado do menu. |
-| `Arenas/` | `arenas.json` com rivais, falas, cor da mesa e luz de cada lugar, e a tela de seleção. |
-| `Story/` | Cena de diálogo e o texto em máquina de escrever. |
-| `Pool/` | O jogo: física, regras, CPU, mesa 3D, cenários, câmera lenta, narradora e HUD. |
-| `Cinematic/` | O vídeo do menu, roteirizado e filmado pelo próprio jogo. |
-| `Online/` | Partida ao vivo pelo Game Center. |
-| `Shared/` | Áudio, haptics, cores e o pequeno design system das telas. |
+| `App/` | App entry, navigation and splash. |
+| `Menu/` | Main menu, quick match room and the animated menu background. |
+| `Arenas/` | Rivals, lines, table color and lighting for each place, plus the select screen. |
+| `Story/` | Dialogue scene and typewriter text. |
+| `Pool/` | The game itself: physics, rules, CPU, 3D table, scenery, slow motion, narrator, tutorial and HUD. |
+| `Cinematic/` | The menu video, scripted and filmed by the game itself. |
+| `Online/` | Live matches through Game Center. |
+| `Shared/` | Audio, haptics, colors and the small design system used by the screens. |
 
-A parte de história (splash, áudio, máquina de escrever e cenas de diálogo) nasceu de uma engine de visual novel do próprio autor, a engine Haru, e foi adaptada para o jogo.
+The story side (splash, audio, typewriter and dialogue scenes) started as my own visual novel engine, Haru, and was adapted for the game.
 
-O visual das telas segue um design system pequeno e próprio, inspirado no Frutiger Aero: fundo com padrão, painéis brancos, um único componente de botão e só SF Symbols como ícones.
+The screens follow a small design system of their own, inspired by Frutiger Aero: a patterned background, white panels, a single button component and SF Symbols as the only icons.
 
-### Física e jogabilidade
+### Physics and gameplay
 
-A base de tudo é uma física de sinuca escrita à mão, em 2D. A mesa 3D só desenha por cima.
+Everything rests on a hand-written 2D pool physics engine. The 3D table only draws on top of it.
 
-- Subpassos: a cada passo, a física se divide em subpassos pequenos o bastante para que nenhuma bola ande mais que um quarto do próprio raio. Assim a batida acontece no ponto certo e a bola sai exatamente na direção que a linha de mira mostrou.
-- Colisão no instante exato: quando duas bolas se sobrepõem, a física volta as duas até o instante em que se encostaram, aplica a batida ali (a direção sai do ponto de contato real) e as avança de novo. Tabelas e feltro têm coeficientes próprios de rebote e atrito.
-- Passo fixo e determinismo: a partida anda em passos fixos de 1/120 s, acumulando o tempo da tela. A mesma tacada dá o mesmo resultado a 60 Hz, a 120 Hz ou em câmera lenta. Isso foi medido antes da mudança (em algumas aberturas simuladas, 60 e 120 Hz deixavam bolas em lugares diferentes) e é a base do online.
-- Queda na caçapa: também é lógica pura com passo fixo: a bola entra com a velocidade que vinha, bate na parede do copo, quica no fundo e para. A tacada só termina depois que todas as quedas terminam.
-- Regras isoladas: as regras da bola 8 são uma estrutura de valor sem nenhuma dependência de interface: recebem "qual bola a branca tocou primeiro e quais caíram" e decidem falta, grupo, vez e vencedor.
+- Substeps. Each physics step is split into substeps small enough that no ball moves more than a quarter of its radius. Collisions happen at the right spot and the ball leaves in exactly the direction the aiming line showed.
+- Exact time of impact. When two balls overlap, the engine rewinds both to the moment they touched, resolves the hit there (the direction comes from the real contact point) and moves them forward again. Cushions and cloth have their own restitution and friction.
+- Fixed step and determinism. A match advances in fixed 1/120 s steps, accumulating screen time. The same shot gives the same result at 60 Hz, at 120 Hz or in slow motion. I measured the problem before changing it (in a few simulated breaks, 60 and 120 Hz left balls in different places), and this is what online play is built on.
+- Pocket drops are also pure logic with a fixed step. The ball goes in with the speed it had, hits the cup wall, bounces on the bottom and settles. A shot only ends once every drop has finished.
+- Isolated rules. The 8-ball rules are a value type with no UI dependency. They take "which ball the cue ball touched first and which ones dropped" and decide fouls, groups, turn and winner.
 
-A CPU tem três níveis na partida rápida:
+The CPU has three levels in Quick Match:
 
-- Amador e Profissional miram pela técnica da "bola fantasma": para cada bola e caçapa, calculam onde a branca precisa encostar, descartam cortes finos demais e caminhos bloqueados, escolhem a melhor e então erram o ângulo de propósito (7° e 1,2°). Os rivais da campanha usam o mesmo bot, cada um com o seu erro.
-- O Mestre não erra de propósito. Antes de jogar, simula muitas tacadas com a mesma física da partida, em vários ângulos e forças, e dá nota ao resultado pensando também no que sobra depois (a próxima tacada dela ou a defesa). Sem boa tacada direta, varre a volta toda atrás de tabela, combinação ou jogada de segurança. As melhores candidatas ainda são testadas com a mira balançada em uma fração de grau, para escolher uma tacada que aguente um pequeno erro. Não há nada sorteado: a mesma mesa dá sempre a mesma tacada.
+- Amateur and Professional aim with the "ghost ball" technique. For each ball and pocket they work out where the cue ball has to touch, throw away cuts that are too thin and blocked paths, pick the best one and then miss the angle on purpose (7° and 1.2°). The campaign rivals use the same bot, each with their own error.
+- Master doesn't miss on purpose. Before shooting it simulates many shots with the same physics as the match, at several angles and strengths, and scores the result, also thinking about what is left afterwards (its next shot, or defense). With no good direct shot it sweeps the whole table looking for a bank, a combination or a safety. The best candidates are tested again with the aim nudged by a fraction of a degree, so it picks a shot that survives a small error. Nothing is random, so the same table always gets the same shot. The GIF at the top is the Master clearing the table after my break.
 
-O online aproveita o determinismo: em vez de mandar a posição das bolas a cada quadro, quem taca manda só a tacada (ângulo, força e posição da branca). Os dois aparelhos simulam a mesma jogada e, no fim, quem tacou manda a mesa resultante, que vale para os dois. Não há servidor próprio: o Game Center junta os dois aparelhos pelo código da sala.
+Online play builds on determinism. Instead of sending ball positions every frame, the shooter sends only the shot (angle, power and cue ball position). Both devices simulate the same shot and, at the end, the shooter sends the resulting table, which becomes the truth for both. There is no server of my own. Game Center pairs the two devices through the room code.
 
-### O vídeo do menu
+### The menu video
 
-O fundo do menu é um vídeo no estilo "attract mode" dos jogos antigos, e ele é feito pelo próprio jogo. Um roteiro define seis jogadas (abertura, corte, tabela, combinação, dupla e a 8) com a mesa montada à mão. Um solucionador procura, com a mesma física da partida, a mira e a força que fazem cada jogada dar certo. Depois a mesa 3D do jogo filma tudo quadro a quadro, fora de tempo real, em 1920×1080 a 60 fps, sem HUD nem guias. Quando a mesa muda (por exemplo, com as caçapas novas), o vídeo é filmado de novo.
+The menu background is an "attract mode" video like the ones in old arcade games, and the game makes it itself. A script defines six shots (break, cut, bank, combination, double and the 8) on hand-placed tables. A solver uses the match physics to find the aim and power that make each shot work. Then the game's own 3D table films everything frame by frame, offline, at 1920×1080 and 60 fps, with no HUD or guides. Whenever the table changes (new pockets, the new scenery) the video gets filmed again.
 
-### O cenário: do fundo preto ao Campo
+### The scenery: from a black void to the Field
 
-Por muito tempo a mesa flutuava num palco preto. Antes de chegar ao cenário atual, foram testados e descartados: um panorama numa parede cilíndrica (a perspectiva das imagens nunca batia com a câmera), um skybox 360° com chão, um chão sumindo em névoa, um fundo de estúdio em degradê e uma sala-caixa no estilo PS2 com janelas, cortinas e prédios com *interior mapping*. Tudo está no histórico.
+For a long time the table floated on a black stage. Before the current scenery I tried and dropped a panorama on a cylindrical wall (the perspective of the images never matched the camera), a 360° skybox with a floor, a floor fading into fog, a gradient studio backdrop and a PS2-style box room with windows, curtains and buildings using interior mapping. All of it is in the history.
 
-A solução foi o **Campo**, inspirado no Wii Sports Resort e montado em 3D dentro do jogo, com arte própria e texturas CC0:
+What stuck is the Field, a seaside resort hill inspired by Wii Sports Resort, built in 3D inside the game with my own art and CC0 textures. You can see it in the menu, in the room screen and behind every Quick Match.
 
-- Árvores: foram quatro tentativas até a versão final, uma espécie só, em placas que giram para ficar de frente para a câmera. A lição registrada no diário do projeto: num cenário estilizado, coerência vale mais que variedade.
-- Luz: o estilo pintado à la Street Fighter 4 (bloom, vinheta, sombras azul-violeta) vem da câmera e dos materiais, então deu para trocar a luz de bar por sol com sombra real e luz de céu sem perder o visual.
-- Horizonte: a câmera fica na altura da mesa, baixa demais para ver um mar atrás de um morro. A água sobe devagar ao longe e a linha do mar fica exatamente na altura dos olhos. A cidade combina uma faixa pintada no horizonte com casas 3D de verdade na orla.
+- Trees took four attempts. The final version uses a single species, drawn on cards that turn to face the camera. The lesson I wrote down in the project log: in a stylized scene, consistency beats variety.
+- Lighting. The painted Street Fighter 4 look (bloom, vignette, blue-violet shadows) comes from the camera and the materials, so I could swap the bar lamp for a sun with real shadows and a sky light without losing the style.
+- Horizon. The camera sits at table height, too low to see a sea behind a hill. The water rises slowly in the distance so the sea line lands exactly at eye level. The town mixes a painted strip on the horizon with real 3D houses along the shore.
 
-Um segundo cenário, de Natal (noite estrelada com aurora desenhada em código, neve e um bosque de pinheiros), está em obra.
+A second scenery for Christmas (a starry night with an aurora drawn in code, snow and a pine forest) is under construction and only reachable in development builds.
 
-### Decisões técnicas
+### Technical decisions
 
-- Física própria e determinística. A física da mesa é escrita à mão desde o início, e quando chegou a hora da queda nas caçapas a física do SceneKit foi descartada justamente por não ser determinística. Hoje a câmera lenta, a CPU Mestre, o vídeo do menu e o online dependem de a mesma tacada dar sempre o mesmo resultado.
-- Regras, física e CPU como lógica pura. Nada disso conhece SceneKit, SpriteKit ou SwiftUI. Por isso dá para testar regras e física sem abrir a mesa, e a CPU Mestre pode simular centenas de tacadas fora da thread principal.
-- Online pelo Game Center, sem servidor. Não tem custo nem manutenção de servidor, ao preço de ficar só em aparelhos Apple e sem um juiz central. A sincronização manda a tacada e confere a mesa no fim, em vez de mandar posições a cada quadro, para o movimento continuar liso mesmo com a rede oscilando.
-- Cenário 3D em vez de panorama. Um panorama não tem profundidade: na vista de cima sobrava um carpete liso, e na câmera do taco a mesa parecia colada num papel de parede. O 3D dá chão de verdade e paralaxe.
-- Áudio preparado fora do app. Os efeitos vêm de gravações reais recortadas e normalizadas por script, as falas são niveladas pelo mesmo padrão de volume e as músicas viram AAC leve. Os testes garantem o equilíbrio da mixagem e que o áudio do app fique abaixo de 10 MB.
+- Custom, deterministic physics. The table physics has been hand-written from the start, and when pocket drops came along I dropped SceneKit's physics because it isn't deterministic. Slow motion, the Master CPU, the menu video and online play all depend on the same shot always giving the same result.
+- Rules, physics and CPU as pure logic. None of it knows about SceneKit, SpriteKit or SwiftUI. That makes it possible to test rules and physics without opening the table, and lets the Master CPU simulate hundreds of shots off the main thread.
+- Online through Game Center, without a server. There is no server cost or upkeep, at the price of being Apple-only and having no central referee. Sync sends the shot and checks the table at the end, so movement stays smooth even when the network wobbles.
+- 3D scenery instead of a panorama. A panorama has no depth. From the top view all you got was flat carpet, and in the cue camera the table looked glued to wallpaper. 3D gives a real ground and parallax.
+- Audio prepared outside the app. Sound effects come from real recordings, trimmed and normalized by script, voice lines share the same loudness target and music becomes light AAC. Tests check the mix balance and keep the app's audio under 10 MB.
 
-### Testes
+### Tests
 
-São 237 testes (Swift Testing, alguns com vários argumentos) em 42 arquivos, cobrindo principalmente a lógica pura:
+There are 237 tests (Swift Testing, some parameterized) in 42 files, mostly covering the pure logic:
 
-- Física e regras: tacadas seguindo a linha de mira, resultado igual em qualquer taxa de quadros, queda nas caçapas, bola na mão, faltas.
-- CPU: os níveis de erro, a CPU Mestre encaçapando e mantendo a vez, achando uma tacada legal com o caminho bloqueado e escolhendo sempre a mesma tacada para a mesma mesa.
-- Narradora e provocações: quando cada fala aparece, sem repetição e dentro dos limites por partida.
-- Online: a sessão entre dois aparelhos simulada em memória: ordem das tacadas, mira do amigo aparecendo na tela e a mesa de quem tacou valendo para os dois.
-- Áudio: equilíbrio de volume entre música, falas e ambiente, e o limite de tamanho.
-- Cenário e câmera: posição de nuvens, céu, mar e caminho, a mira e o vídeo do menu.
+- Physics and rules: shots following the aiming line, identical results at any frame rate, pocket drops, ball in hand, fouls.
+- CPU: the error for each level, the Master potting and keeping the turn, finding a legal shot when the path is blocked and always picking the same shot for the same table.
+- Narrator and taunts: when each line plays, no repeats, and the per-match limits.
+- Tutorial: when the ghost hand shows up and when it comes back.
+- Online: a two-device session simulated in memory, covering shot order, the friend's aim showing on screen and the shooter's table becoming the truth for both.
+- Audio: volume balance between music, voice and ambience, and the size limit.
+- Scenery and camera: placement of clouds, sky, sea and path, the aim, the Christmas sky and the menu video.
 
-Alguns testes também servem de ferramenta: rodados com uma variável de ambiente, fotografam a mesa do jogo para gerar as miniaturas das salas e o próprio ícone do app.
+Some tests double as tools. Run with an environment variable, they photograph the game's table to generate the room thumbnails and the app icon itself.
 
-## Números
+## Numbers
 
 | | |
 |---|---|
 | Commits | 114 |
-| Período | 27 a 30 de novembro de 2026 (primeiro e último commit) |
-| Pull requests integrados | 12 <!-- TODO: contagem de merges no git; confirmar se bate com os PRs. --> |
-| Linhas de Swift | cerca de 10.400 no app e 3.700 nos testes |
-| Testes | 237 |
-| Rivais da campanha | 3 |
-| Falas gravadas da narradora | 29 |
-| Níveis de CPU | 3 |
+| Period | November 28 to 30, 2026 (first and last commit), plus uncommitted work through early December |
+| Merged pull requests | 11 |
+| Lines of Swift | about 10,400 in the app and 3,700 in the tests |
+| Tests | 237 |
+| Campaign rivals | 3 |
+| Recorded narrator lines | 29 |
+| CPU levels | 3 |
 
-## Créditos
+The line and test counts include work that is not committed yet (online play, the tutorial hand, the fixed physics step and the Christmas scenery).
 
-Músicas "PastelHouse" (パステルハウス) e "曇った宝石", de かずち (Kazuchi), pelo OpenTracks. Efeitos de mesa a partir de gravações CC0 do Freesound. Texturas do cenário e das caçapas CC0 do Poly Haven e do OpenGameArt. Gaivotas: "Ring-billed Gull" (XC75111), de Jonathon Jongsma, sob CC BY-SA 3.0.
+## Credits
 
-<!-- TODO: confirmar com o autor o texto final dos créditos (o jogo tem a lista completa na tela Sobre). -->
+Music "PastelHouse" (パステルハウス) and "曇った宝石" by かずち (Kazuchi), from OpenTracks. Table sound effects based on CC0 recordings from Freesound. Scenery and pocket textures CC0 from Poly Haven and OpenGameArt. Seagulls: "Ring-billed Gull" (XC75111) by Jonathon Jongsma, under CC BY-SA 3.0.
+
+<!-- TODO: confirm the final credits text with the full list on the game's About screen, and add the source links for the grass and leaf textures. -->
