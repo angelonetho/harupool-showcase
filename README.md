@@ -1,6 +1,6 @@
 # HaruPool 🎱
 
-A casual, slightly silly pool game for iPhone and iPad, with a touch of anime drama. It has a 3D table with a cel-shaded look, an overexcited narrator, rivals with their own story and a CPU that simulates its own shots before taking them. Matches are played outdoors, on a grassy hill by the sea.
+A casual, slightly silly pool game for iPhone and iPad, with a touch of anime drama. It has a 3D table with a cel-shaded look, an overexcited narrator and a CPU that simulates its own shots before taking them. Matches are played outdoors, on a grassy hill by the sea.
 
 ![HaruPool](media/hero.gif)
 
@@ -38,21 +38,10 @@ The tone is sports anime:
 |---|---|
 | Quick Match | Against the CPU or two players on the same device. You pick the table color (green, blue or burgundy) and the CPU level, and the match is played on the Field, the seaside hill. |
 | Online | A live match between two devices through Game Center. One player creates a room and shares a 4 digit code, the other types it in. <!-- TODO: online play is still uncommitted work in progress. Confirm it should be listed here. --> |
-| Campaign | Three rivals, each with their own table, lighting, lines and story scenes. The button is switched off in the current beta while online play gets the attention. <!-- TODO: confirm how to present the campaign while it is switched off. --> |
 
-### The campaign rivals
-
-| Place | Rival | Record | Style |
-|---|---|---|---|
-| Bar do Zé, São Paulo | Seu Zé do Taco | 1,284 wins, 3 losses | Corner bar, pastel and a green table. Talks a lot. |
-| Neon Cue, Tokyo | Hana "Silent Dragon" Kuroda | 512 wins, no losses | Blue table, barely speaks. "Predictable." |
-| Il Sotterraneo, Naples | Don Vittorio Bellanova | 999 wins, 1 loss (in 1987) | Cigar smoke in a basement, burgundy table, final boss. |
-
-Each win points you to the next one. Zé sends you to Tokyo and Kuroda sends you to Naples. The story scenes use a dialogue box with typewriter text, and each rival aims with a different error (7°, 3.5° and 1.2°).
-
-| | | |
-|---|---|---|
-| ![Main menu](media/menu.png) | ![Match on the Field, cue camera](media/arena.png) | ![Story scene](media/dialogue.png) |
+| | |
+|---|---|
+| ![Main menu](media/menu.png) | ![Match on the Field, cue camera](media/arena.png) |
 
 ## How it was made
 
@@ -69,31 +58,30 @@ Each win points you to the next one. Zé sends you to Tokyo and Kuroda sends you
 
 ### Architecture
 
-The app is a single stack of screens driven by a root view and a list of screens: splash, menu, arena select, story, match, quick match room and online room. Each screen receives callbacks and knows nothing about the others.
+The app is a single stack of screens driven by a root view and a list of screens: splash, menu, match, quick match room and online room. Each screen receives callbacks and knows nothing about the others.
 
-```
-                       RootView (one screen at a time)
-   ┌──────────┬───────────┬────────────┬───────────┬──────────────┐
- Splash     Menu      Arenas      DialogueView   MatchView    Online room
-             │            │         (story)        │
-             │       arenas.json                   │
-             │   (rivals, lines, table, light)     │
-             │                                     ▼
-     menu video                          ┌─────────────────────┐
-     (filmed with the                    │  Table3DView        │  SceneKit: table, balls,
-      game's own table)                  │  (draws)            │  cue, scenery, camera
-                                         └─────────▲───────────┘
-                                                   │ positions every frame
-                                         ┌─────────┴───────────┐
-                                         │  PoolScene          │  pacing, shots, slow
-                                         │  (invisible)        │  motion, pocket drops, events
-                                         └─────────▲───────────┘
-                                                   │
-                     ┌──────────────┬──────────────┼──────────────┬──────────────┐
-                PoolPhysics     PoolRules      PocketFall     BotPlayer /     Narrator /
-                 (physics)      (8-ball)       (drops)        MasterBot        Taunts
-                                                               (CPU)
-                     pure logic, no SceneKit or SpriteKit, tested on its own
+```mermaid
+flowchart TD
+    Root["RootView<br/>(one screen at a time)"] --> Splash
+    Root --> Menu
+    Root --> Room["Quick match room"]
+    Root --> Match[MatchView]
+    Root --> Online["Online room"]
+    Menu --- Video["Menu video<br/>(filmed with the game's own table)"]
+    Match --> Table["Table3DView (draws)<br/>SceneKit: table, balls, cue, scenery, camera"]
+    Scene["PoolScene (invisible)<br/>pacing, shots, slow motion, pocket drops, events"] -->|positions every frame| Table
+    subgraph Logic["Pure logic, no SceneKit or SpriteKit, tested on its own"]
+        Physics["PoolPhysics<br/>(physics)"]
+        Rules["PoolRules<br/>(8-ball)"]
+        Fall["PocketFall<br/>(drops)"]
+        Bot["BotPlayer / MasterBot<br/>(CPU)"]
+        Voice["Narrator / Taunts"]
+    end
+    Physics --> Scene
+    Rules --> Scene
+    Fall --> Scene
+    Bot --> Scene
+    Voice --> Scene
 ```
 
 The folders follow those layers:
@@ -102,14 +90,12 @@ The folders follow those layers:
 |---|---|
 | `App/` | App entry, navigation and splash. |
 | `Menu/` | Main menu, quick match room and the animated menu background. |
-| `Arenas/` | Rivals, lines, table color and lighting for each place, plus the select screen. |
-| `Story/` | Dialogue scene and typewriter text. |
 | `Pool/` | The game itself: physics, rules, CPU, 3D table, scenery, slow motion, narrator, tutorial and HUD. |
 | `Cinematic/` | The menu video, scripted and filmed by the game itself. |
 | `Online/` | Live matches through Game Center. |
 | `Shared/` | Audio, haptics, colors and the small design system used by the screens. |
 
-The story side (splash, audio, typewriter and dialogue scenes) started as my own visual novel engine, Haru, and was adapted for the game.
+The splash and the audio layer started in my own visual novel engine, Haru, and were adapted for the game.
 
 The screens follow a small design system of their own, inspired by Frutiger Aero: a patterned background, white panels, a single button component and SF Symbols as the only icons.
 
@@ -125,7 +111,7 @@ Everything rests on a hand-written 2D pool physics engine. The 3D table only dra
 
 The CPU has three levels in Quick Match:
 
-- Amateur and Professional aim with the "ghost ball" technique. For each ball and pocket they work out where the cue ball has to touch, throw away cuts that are too thin and blocked paths, pick the best one and then miss the angle on purpose (7° and 1.2°). The campaign rivals use the same bot, each with their own error.
+- Amateur and Professional aim with the "ghost ball" technique. For each ball and pocket they work out where the cue ball has to touch, throw away cuts that are too thin and blocked paths, pick the best one and then miss the angle on purpose (7° and 1.2°).
 - Master doesn't miss on purpose. Before shooting it simulates many shots with the same physics as the match, at several angles and strengths, and scores the result, also thinking about what is left afterwards (its next shot, or defense). With no good direct shot it sweeps the whole table looking for a bank, a combination or a safety. The best candidates are tested again with the aim nudged by a fraction of a degree, so it picks a shot that survives a small error. Nothing is random, so the same table always gets the same shot. The GIF at the top is the Master clearing the table after my break.
 
 Online play builds on determinism. Instead of sending ball positions every frame, the shooter sends only the shot (angle, power and cue ball position). Both devices simulate the same shot and, at the end, the shooter sends the resulting table, which becomes the truth for both. There is no server of my own. Game Center pairs the two devices through the room code.
@@ -177,7 +163,6 @@ Some tests double as tools. Run with an environment variable, they photograph th
 | Merged pull requests | 11 |
 | Lines of Swift | about 10,400 in the app and 3,700 in the tests |
 | Tests | 237 |
-| Campaign rivals | 3 |
 | Recorded narrator lines | 29 |
 | CPU levels | 3 |
 
