@@ -69,7 +69,7 @@ flowchart TD
     Root --> Online["Online room"]
     Menu --- Video["Menu video<br/>(filmed with the game's own table)"]
     Match --> Table["Table3DView (draws)<br/>SceneKit: table, balls, cue, scenery, camera"]
-    Scene["PoolScene (invisible)<br/>pacing, shots, slow motion, pocket drops, events"] -->|positions every frame| Table
+    Table -.-|"positions every frame"| Scene["PoolScene (invisible)<br/>pacing, shots, slow motion, pocket drops, events"]
     subgraph Logic["Pure logic, no SceneKit or SpriteKit, tested on its own"]
         Physics["PoolPhysics<br/>(physics)"]
         Rules["PoolRules<br/>(8-ball)"]
@@ -77,11 +77,11 @@ flowchart TD
         Bot["BotPlayer / MasterBot<br/>(CPU)"]
         Voice["Narrator / Taunts"]
     end
-    Physics --> Scene
-    Rules --> Scene
-    Fall --> Scene
-    Bot --> Scene
-    Voice --> Scene
+    Scene --> Physics
+    Scene --> Rules
+    Scene --> Fall
+    Scene --> Bot
+    Scene --> Voice
 ```
 
 The folders follow those layers:
